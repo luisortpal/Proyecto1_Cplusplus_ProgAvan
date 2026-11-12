@@ -139,7 +139,16 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Cell.cpp" />
+    <ClCompile Include="MapManager.cpp" />
+    <ClCompile Include="MapNoise.cpp" />
     <ClCompile Include="Proyecto1_Cplusplus_ProgAvan.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Cell.h" />
+    <ClInclude Include="FastNoiseLite.h" />
+    <ClInclude Include="MapManager.h" />
+    <ClInclude Include="MapNoise.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
