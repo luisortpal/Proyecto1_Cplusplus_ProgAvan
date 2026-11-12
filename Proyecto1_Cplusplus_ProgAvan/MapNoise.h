@@ -1,4 +1,5 @@
 #pragma once
+#include <random>
 #include "FastNoiseLite.h"
 
 class MapNoise
@@ -12,6 +13,8 @@ public:
     MapNoise& operator=(const MapNoise&) = delete;
 
     static MapNoise* getInstance();
+
+    void generateRandomSeed();
 
     float generateNoise(int x, int y);
 };

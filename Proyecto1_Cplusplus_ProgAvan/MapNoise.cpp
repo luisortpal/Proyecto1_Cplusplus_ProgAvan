@@ -1,4 +1,5 @@
 #include "MapNoise.h"
+#include <iostream>
 
 MapNoise* MapNoise::instance = nullptr;
 FastNoiseLite* MapNoise::noise = nullptr;
@@ -17,6 +18,14 @@ MapNoise* MapNoise::getInstance()
         instance = new MapNoise();
 
     return instance;
+}
+
+void MapNoise::generateRandomSeed()
+{
+    std::random_device dev;
+    std::mt19937 rng(dev());
+    std::uniform_int_distribution<std::mt19937::result_type> intDist(0, INT_MAX);
+    noise->SetSeed(intDist(rng));
 }
 
 float MapNoise::generateNoise(int x, int y)

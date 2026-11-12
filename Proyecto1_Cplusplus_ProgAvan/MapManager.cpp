@@ -61,6 +61,8 @@ bool MapManager::start(int width, int height)
     this->width = width;
     this->height = height;
 
+    noiseGenerator->generateRandomSeed();
+
     for (int x = 0; x < width; x++) {
         for (int y = 0; y < height; y++) {
             cells[x][y] = new Cell();
