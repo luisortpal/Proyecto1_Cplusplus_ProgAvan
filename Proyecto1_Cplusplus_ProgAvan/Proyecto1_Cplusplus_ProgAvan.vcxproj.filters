@@ -50,5 +50,8 @@
     <ClInclude Include="FastNoiseLite.h">
       <Filter>Archivos de encabezado\external</Filter>
     </ClInclude>
+    <ClInclude Include="MapUtils.h">
+      <Filter>Archivos de encabezado\Map</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

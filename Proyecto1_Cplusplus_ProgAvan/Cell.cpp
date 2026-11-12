@@ -1,4 +1,6 @@
 #include "Cell.h"
+#include <Windows.h>
+#include "MapUtils.h"
 
 Cell::Cell()
 {
@@ -24,13 +26,14 @@ void Cell::update()
 }
 
 std::string Cell::toString()
-{
+{	
 	std::string returnValue;
 	if (player != nullptr) {
-		returnValue = "A";
+		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_RED, CONSOLE_BACK_BRIGHT_BLUE) "A";
 	}
 	else if (object != nullptr) {
-		returnValue = "o";
+
+		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_GREEN, CONSOLE_BACK_YELLOW) "o";
 	}
 	else if (height > 0.75f) {
 		returnValue = "█";
@@ -39,13 +42,15 @@ std::string Cell::toString()
 		returnValue = "▓";
 	}
 	else if (height > -0.25f) {
-		returnValue = "▒";
+		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_GREEN, CONSOLE_BACK_BLACK) "▒";
 	}
 	else if (height > -0.75f) {
-		returnValue = "░";
+		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_GREEN, CONSOLE_BACK_BLUE) "░";
 	}
 	else {
-		returnValue = "·";
+		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_BRIGHT_BLUE, CONSOLE_BACK_BLUE) " ";
 	}
+	returnValue.append(CONSOLE_RESET_COLOR);
+
 	return returnValue;
 }

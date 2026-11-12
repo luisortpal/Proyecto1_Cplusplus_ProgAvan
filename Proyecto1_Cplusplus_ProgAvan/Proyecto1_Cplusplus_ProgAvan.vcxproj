@@ -149,6 +149,7 @@
     <ClInclude Include="FastNoiseLite.h" />
     <ClInclude Include="MapManager.h" />
     <ClInclude Include="MapNoise.h" />
+    <ClInclude Include="MapUtils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

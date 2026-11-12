@@ -10,6 +10,11 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
     MapManager* manager = manager->getInstance();
-    manager->start(80, 20);
-    std::cout << manager->toString();
+    int none;
+
+    while (true) {
+        manager->start(120, 28);
+        std::cout << manager->toString();
+        std::cin >> none;
+    }
 }
