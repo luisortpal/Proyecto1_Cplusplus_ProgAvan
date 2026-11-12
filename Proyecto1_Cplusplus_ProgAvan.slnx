@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Proyecto1_Cplusplus_ProgAvan/Proyecto1_Cplusplus_ProgAvan.vcxproj" />
+</Solution>
