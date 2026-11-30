@@ -36,6 +36,9 @@
     <ClCompile Include="MapNoise.cpp">
       <Filter>Archivos de origen\Map</Filter>
     </ClCompile>
+    <ClCompile Include="Map.cpp">
+      <Filter>Archivos de origen\Map</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Cell.h">
@@ -51,6 +54,9 @@
       <Filter>Archivos de encabezado\external</Filter>
     </ClInclude>
     <ClInclude Include="MapUtils.h">
+      <Filter>Archivos de encabezado\Map</Filter>
+    </ClInclude>
+    <ClInclude Include="Map.h">
       <Filter>Archivos de encabezado\Map</Filter>
     </ClInclude>
   </ItemGroup>

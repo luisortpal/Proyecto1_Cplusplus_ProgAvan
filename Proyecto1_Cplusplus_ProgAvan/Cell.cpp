@@ -2,8 +2,10 @@
 #include <Windows.h>
 #include "MapUtils.h"
 
-Cell::Cell()
+Cell::Cell(int x, int y)
 {
+	this->x = x;
+	this->y = y;
 	height = 0;
 	movementDificulty = 0;
 	object = nullptr;
@@ -51,6 +53,40 @@ std::string Cell::toString()
 		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_BRIGHT_BLUE, CONSOLE_BACK_BLUE) " ";
 	}
 	returnValue.append(CONSOLE_RESET_COLOR);
+
+	return returnValue;
+}
+
+void* Cell::getPlayer()
+{
+	return player;
+}
+
+void* Cell::getObject()
+{
+	return object;
+}
+
+bool Cell::setPlayer(void* player)
+{
+	bool returnValue = false;
+
+	if (this->player == nullptr) {
+		this->player == player;
+		returnValue = true;
+	}
+
+	return returnValue;
+}
+
+bool Cell::setObject(void* object)
+{
+	bool returnValue = false;
+
+	if (this->object == nullptr) {
+		this->object == object;
+		returnValue = true;
+	}
 
 	return returnValue;
 }

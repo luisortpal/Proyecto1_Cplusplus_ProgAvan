@@ -1,0 +1,29 @@
+#pragma once
+#include "Cell.h"
+class Map
+{
+private:
+    int width;
+    int height;
+
+public:
+    //Bi-Dimensional array pointer
+    Cell*** cells;
+
+    std::string toString();
+
+    bool findCoordinates(const Cell* cell, int* x, int* y);
+    bool setupMemory(int newWidth, int newHeight);
+
+    void cleanCellsMemory();
+
+    bool initCellsArrayMemory();
+
+    Map(int width, int height);
+
+    Map();
+
+    int getWidth() const;
+    int getHeight() const;
+};
+
