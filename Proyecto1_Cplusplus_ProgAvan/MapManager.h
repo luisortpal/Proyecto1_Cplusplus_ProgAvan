@@ -12,6 +12,8 @@ private:
 
     Map* baseMap;
 
+    int borderRadious;
+
     bool findCoordinates(const Cell * cell, int * x, int * y);
     bool copyMapCellPointers(const Map* mapA, Map* mapB, int mapAx, int mapAy);
 

@@ -13,7 +13,7 @@ public:
     std::string toString();
 
     bool findCoordinates(const Cell* cell, int* x, int* y);
-    bool setupMemory(int newWidth, int newHeight);
+    bool setupMemory(int newWidth, int newHeight, bool cleanInternalCells = true);
 
     void cleanCellsMemory();
 

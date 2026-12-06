@@ -43,11 +43,14 @@ bool Map::findCoordinates(const Cell* cell, int* x, int* y)
     return returnValue;
 }
 
-bool Map::setupMemory(int newWidth, int newHeight)
+bool Map::setupMemory(int newWidth, int newHeight, bool cleanInternalCells = true)
 {
     bool returnValue = false;
     if (this->cells != nullptr) {
-        this->cleanCellsMemory();
+        if(cleanInternalCells){
+            this->cleanCellsMemory();
+        }
+        this->cells == nullptr;
     }
     this->width = newWidth;
     this->height = newHeight;

@@ -13,8 +13,10 @@ int main()
     Map submap = Map();
     int none;
 
+    manager->start(120, 28);
+
     while (true) {
-        manager->start(120, 28);
+        manager->update();
         std::cout << manager->toString();
         Cell* cellA;
         Cell* cellB;

@@ -6,6 +6,8 @@ private:
 	int x, y;
 	float height;
 	float movementDificulty;
+	bool isOutside;
+
 	//TODO: change to object pointer
 	void* object;
 	//TODO: change to player pointer
@@ -27,6 +29,9 @@ public:
 
 	bool setPlayer(void* player);
 	bool setObject(void* object);
+
+	void setOutside(bool isOutside);
+	bool getOutside();
 
 };
 

@@ -72,11 +72,22 @@ bool MapManager::start(int width, int height)
         this->baseMap = new Map(width, height);
     }
 
+    borderRadious = 0;
+
     return startMap(this->baseMap);
 }
 
 void MapManager::update()
 {
+    borderRadious++;
+    for(int x = 0; x < this->baseMap->getWidth(); x++){
+        for(int y = 0; y < this->baseMap->getHeight(); y++){
+            if( x < borderRadious || -(x - this->baseMap->getWidth()) <= borderRadious ||
+                y < borderRadious || -(y - this->baseMap->getHeight()) <= borderRadious){
+                baseMap->cells[x][y]->setOutside(true);
+            }
+        }
+    }
 }
 
 std::string MapManager::toString()
@@ -102,7 +113,7 @@ bool MapManager::getSubMap(const Cell* cornerA, const Cell* cornerB, Map* map, i
                 minY = std::max(0, minY - padding);
                 maxY = std::min(this->baseMap->getHeight(), maxY + padding);
 
-                if (map->setupMemory(maxX - minX, maxY - minY)) {
+                if (map->setupMemory(maxX - minX, maxY - minY, false)) {
                     if (copyMapCellPointers(this->baseMap, map, minX, minY)) {
                         returnValue = true;
                     }

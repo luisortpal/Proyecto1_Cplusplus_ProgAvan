@@ -10,6 +10,7 @@ Cell::Cell(int x, int y)
 	movementDificulty = 0;
 	object = nullptr;
 	player = nullptr;
+	isOutside = false;
 }
 
 void Cell::setHeight(float height)
@@ -29,29 +30,43 @@ void Cell::update()
 
 std::string Cell::toString()
 {	
-	std::string returnValue;
+	std::string returnValue = "";
+	std::string color;
+	std::string character;
 	if (player != nullptr) {
-		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_RED, CONSOLE_BACK_BRIGHT_BLUE) "A";
+		color = ANSI_COLOR_CODE(CONSOLE_FRONT_RED, CONSOLE_BACK_BRIGHT_BLUE);
+		character = "A";
 	}
 	else if (object != nullptr) {
-
-		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_GREEN, CONSOLE_BACK_YELLOW) "o";
+		color = ANSI_COLOR_CODE(CONSOLE_FRONT_GREEN, CONSOLE_BACK_YELLOW);
+		character = "o";
 	}
 	else if (height > 0.75f) {
-		returnValue = "█";
+		color = ANSI_COLOR_CODE(CONSOLE_FRONT_WHITE, CONSOLE_BACK_BLACK);
+		character = "█";
 	}
 	else if (height > 0.25f) {
-		returnValue = "▓";
+		color = ANSI_COLOR_CODE(CONSOLE_FRONT_WHITE, CONSOLE_BACK_BLACK);
+		character = "▓";
 	}
 	else if (height > -0.25f) {
-		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_GREEN, CONSOLE_BACK_BLACK) "▒";
+		color = ANSI_COLOR_CODE(CONSOLE_FRONT_GREEN, CONSOLE_BACK_BLACK);
+		character = "▒";
 	}
 	else if (height > -0.75f) {
-		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_GREEN, CONSOLE_BACK_BLUE) "░";
+		color = ANSI_COLOR_CODE(CONSOLE_FRONT_GREEN, CONSOLE_BACK_BLUE);
+		character = "░";
 	}
 	else {
-		returnValue = ANSI_COLOR_CODE(CONSOLE_FRONT_BRIGHT_BLUE, CONSOLE_BACK_BLUE) " ";
+		color = ANSI_COLOR_CODE(CONSOLE_FRONT_BRIGHT_BLUE, CONSOLE_BACK_BLUE);
+		character = " ";
 	}
+	if(this->getOutside()){
+		color = ANSI_COLOR_CODE(CONSOLE_FRONT_MAGENTA, CONSOLE_BACK_BLACK);
+	}
+
+	returnValue.append(color);
+	returnValue.append(character);
 	returnValue.append(CONSOLE_RESET_COLOR);
 
 	return returnValue;
@@ -89,4 +104,12 @@ bool Cell::setObject(void* object)
 	}
 
 	return returnValue;
+}
+
+void Cell::setOutside(bool isOutside){
+	this->isOutside = isOutside;
+}
+
+bool Cell::getOutside(){
+	return this->isOutside;
 }
