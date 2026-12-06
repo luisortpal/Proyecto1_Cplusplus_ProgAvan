@@ -40,12 +40,15 @@ public:
 
     bool getSubMap(const Cell * cornerA, const Cell * cornerB, Map * map, int padding);
 
-    bool findCellbyObject(const void * object, Cell ** cell);
-    bool findCellbyPlayer(const void * player, Cell ** cell);
-    bool getCellByIndex(int x, int y, Cell** cell);
+    Cell * findCellbyObject(const void * object);
+    Cell * findCellbyPlayer(const void * player);
+    Cell * getCellByIndex(int x, int y);
+    Cell * getRandomCell();
 
-    //TODO: funcion de buscar objetos/jugadores alrededor de una célula, devolver lista con booleano de si esta fuera del muro o no
+    std::vector<Cell *> getPOIinRadius(Cell* center, int radius);
+    std::vector<Cell *> getPOIinRadius(int x, int y, int radius);
 
-    //TODO: Place random -> Poner objetos o jugadores aleatoriamente
+    //Returns a bit mask -> 00 = no success - 01 = object success - 10 = player success - 11 = both success
+    int placeOnRandomCell(void * object, void * player);
 };
 

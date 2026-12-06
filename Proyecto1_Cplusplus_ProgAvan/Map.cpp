@@ -43,7 +43,7 @@ bool Map::findCoordinates(const Cell* cell, int* x, int* y)
     return returnValue;
 }
 
-bool Map::setupMemory(int newWidth, int newHeight, bool cleanInternalCells = true)
+bool Map::setupMemory(int newWidth, int newHeight, bool cleanInternalCells)
 {
     bool returnValue = false;
     if (this->cells != nullptr) {
@@ -90,6 +90,25 @@ bool Map::initCellsArrayMemory()
     return true;
 }
 
+int Map::getWidth() const
+{
+    return this->width;
+}
+
+int Map::getHeight() const
+{
+    return this->height;
+}
+
+
+void Map::update(){
+    for(int x = 0; x < this->getWidth(); x++){
+        for(int y = 0; y < this->getHeight(); y++){
+            cells[x][y]->update();
+        }
+    }
+}
+
 Map::Map(int width, int height)
 {
     this->cells = nullptr;
@@ -104,14 +123,4 @@ Map::Map()
     this->cells = nullptr;
     this->height = 0;
     this->width = 0;
-}
-
-int Map::getWidth() const
-{
-    return this->width;
-}
-
-int Map::getHeight() const
-{
-    return this->height;
 }

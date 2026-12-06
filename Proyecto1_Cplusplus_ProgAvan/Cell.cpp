@@ -13,6 +13,16 @@ Cell::Cell(int x, int y)
 	isOutside = false;
 }
 
+int Cell::getX()
+{
+	return x;
+}
+
+int Cell::getY()
+{
+	return y;
+}
+
 void Cell::setHeight(float height)
 {
 	this->height = height;
@@ -26,6 +36,9 @@ float Cell::getMovementDificulty()
 void Cell::update()
 {
 	movementDificulty = height;
+	if(isOutside){
+		movementDificulty += 1;
+	}
 }
 
 std::string Cell::toString()

@@ -19,11 +19,15 @@ public:
 
     bool initCellsArrayMemory();
 
+    int getWidth() const;
+    int getHeight() const;
+
+    void update();
+
     Map(int width, int height);
 
     Map();
 
-    int getWidth() const;
-    int getHeight() const;
+
 };
 

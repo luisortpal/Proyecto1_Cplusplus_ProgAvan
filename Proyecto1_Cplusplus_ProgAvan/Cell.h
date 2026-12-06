@@ -16,6 +16,9 @@ public:
 
 	Cell(int x, int y);
 
+	int getX();
+	int getY();
+
 	void setHeight(float height);
 
 	float getMovementDificulty();

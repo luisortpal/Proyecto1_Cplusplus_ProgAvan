@@ -88,6 +88,8 @@ void MapManager::update()
             }
         }
     }
+
+    this->baseMap->update();
 }
 
 std::string MapManager::toString()
@@ -124,46 +126,101 @@ bool MapManager::getSubMap(const Cell* cornerA, const Cell* cornerB, Map* map, i
     return returnValue;
 }
 
-bool MapManager::findCellbyObject(const void* object, Cell** cell)
+Cell * MapManager::findCellbyObject(const void* object)
 {
-    bool returnValue = false;
+    Cell * returnValue = nullptr;
 
-    if (object != nullptr && cell != nullptr && this->baseMap->cells != nullptr) {
-        for (int x = 0; x < this->baseMap->getWidth() && !returnValue; x++) {
-            for (int y = 0; y < this->baseMap->getHeight() && !returnValue; y++) {
+    if (object != nullptr && this->baseMap->cells != nullptr) {
+        for (int x = 0; x < this->baseMap->getWidth() && returnValue == nullptr; x++) {
+            for (int y = 0; y < this->baseMap->getHeight() && returnValue == nullptr; y++) {
                 if (this->baseMap->cells[x][y]->getObject() == object) {
-                    *cell = this->baseMap->cells[x][y];
-                    returnValue = true;
+                    returnValue = this->baseMap->cells[x][y];
                 }
             }
         }
     }
+
     return returnValue;
 }
 
-bool MapManager::findCellbyPlayer(const void* player, Cell** cell)
+Cell * MapManager::findCellbyPlayer(const void* player)
 {
-    bool returnValue = false;
+    Cell * returnValue = nullptr;
 
-    if (player != nullptr && cell != nullptr && this->baseMap->cells != nullptr) {
-        for (int x = 0; x < this->baseMap->getWidth() && !returnValue; x++) {
-            for (int y = 0; y < this->baseMap->getHeight() && !returnValue; y++) {
+    if (player != nullptr && this->baseMap->cells != nullptr) {
+        for (int x = 0; x < this->baseMap->getWidth() && returnValue == nullptr; x++) {
+            for (int y = 0; y < this->baseMap->getHeight() && returnValue == nullptr; y++) {
                 if (this->baseMap->cells[x][y]->getPlayer() == player) {
-                    *cell = this->baseMap->cells[x][y];
-                    returnValue = true;
+                    returnValue = this->baseMap->cells[x][y];
                 }
             }
         }
     }
+
     return returnValue;
 }
 
-bool MapManager::getCellByIndex(int x, int y, Cell** cell)
+Cell * MapManager::getCellByIndex(int x, int y)
 {
-    bool returnValue = false;
+    Cell* returnValue = nullptr;
+
     if (x >= 0 && x < this->baseMap->getWidth() && y >= 0 && y < this->baseMap->getHeight()) {
-        *cell = this->baseMap->cells[x][y];
-        returnValue = true;
+        returnValue = this->baseMap->cells[x][y];
+    }
+
+    return returnValue;
+}
+
+Cell* MapManager::getRandomCell()
+{
+    int x = std::rand() % this->baseMap->getWidth();
+    int y = std::rand() % this->baseMap->getHeight();
+
+    return this->baseMap->cells[x][y];
+}
+
+std::vector<Cell *> MapManager::getPOIinRadius(Cell* center, int radius)
+{
+    int x = center->getX();
+    int y = center->getY();
+    return getPOIinRadius(x, y, radius);
+}
+
+std::vector<Cell *> MapManager::getPOIinRadius(int x, int y, int radius)
+{
+    std::vector<Cell *> returnValue;
+
+    for (int i = 0; i < this->baseMap->getWidth(); i++) {
+        for (int j = 0; j < this->baseMap->getHeight(); j++) {
+            int dx = i - x;
+            int dy = j - y;
+
+            if (dx * dx + dy * dy <= radius * radius) {
+                void* object = this->baseMap->cells[i][j]->getObject();
+                void* player = this->baseMap->cells[i][j]->getPlayer();
+                if (object != nullptr || player != nullptr) {
+                    returnValue.push_back(this->baseMap->cells[i][j]);
+                }
+            }
+        }
+    }
+
+    return returnValue;
+}
+
+int MapManager::placeOnRandomCell(void* object, void* player)
+{
+    int returnValue = 0;
+    Cell* randomCell = this->getRandomCell();;
+    if (object != nullptr) {
+        if (randomCell->getObject() == nullptr) {
+            returnValue = randomCell->setObject(object);
+        }
+    }
+    if (player != nullptr) {
+        if (randomCell->getPlayer() == nullptr) {
+            returnValue = randomCell->setObject(object) < 1 | returnValue;
+        }
     }
     return returnValue;
 }

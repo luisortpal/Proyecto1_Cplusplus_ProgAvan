@@ -17,6 +17,7 @@ int main()
 
     while (true) {
         manager->update();
+        manager->getRandomCell();
         std::cout << manager->toString();
         Cell* cellA;
         Cell* cellB;
