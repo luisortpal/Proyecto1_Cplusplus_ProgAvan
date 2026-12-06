@@ -22,8 +22,8 @@ int main()
         Cell* cellA;
         Cell* cellB;
 
-        manager->getCellByIndex(0, 0, &cellA);
-        manager->getCellByIndex(20, 10, &cellB);
+        cellA = manager->getCellByIndex(0, 0);
+        cellB = manager->getCellByIndex(20, 10);
         if (manager->getSubMap(cellA, cellB, &submap, 2)) {
             std::cout << "\n\n";
             std::cout << submap.toString();

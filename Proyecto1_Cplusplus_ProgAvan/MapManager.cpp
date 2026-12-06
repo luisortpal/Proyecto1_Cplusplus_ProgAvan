@@ -179,11 +179,15 @@ Cell* MapManager::getRandomCell()
     return this->baseMap->cells[x][y];
 }
 
-std::vector<Cell *> MapManager::getPOIinRadius(Cell* center, int radius)
+std::vector<Cell*> MapManager::getPOIinRadius(Cell* center, int radius)
 {
-    int x = center->getX();
-    int y = center->getY();
-    return getPOIinRadius(x, y, radius);
+    int x, y;
+    if (this->baseMap->findCoordinates(center, &x, &y)) {
+        return getPOIinRadius(x, y, radius);
+    } else {
+        std::vector<Cell*> aux;
+        return aux;
+    }
 }
 
 std::vector<Cell *> MapManager::getPOIinRadius(int x, int y, int radius)
