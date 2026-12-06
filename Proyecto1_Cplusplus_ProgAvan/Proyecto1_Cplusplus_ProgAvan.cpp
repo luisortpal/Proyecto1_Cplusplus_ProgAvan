@@ -2,18 +2,36 @@
 //
 
 #include <iostream>
+#include <windows.h>
+#include "MapManager.h"
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+    MapManager* manager = manager->getInstance();
+    Map submap = Map();
+    int none;
+
+    manager->start(120, 28);
+
+    while (true) {
+        manager->update();
+        manager->getRandomCell();
+        std::cout << manager->toString();
+        Cell* cellA;
+        Cell* cellB;
+
+        manager->getCellByIndex(0, 0, &cellA);
+        manager->getCellByIndex(20, 10, &cellB);
+        if (manager->getSubMap(cellA, cellB, &submap, 2)) {
+            std::cout << "\n\n";
+            std::cout << submap.toString();
+        }
+        else {
+            std::cout << "\nsubmap Error\n";
+        }
+
+        std::cin >> none;
+    }
 }
-
-// Ejecutar programa: Ctrl + F5 o menú Depurar > Iniciar sin depurar
-// Depurar programa: F5 o menú Depurar > Iniciar depuración
-
-// Sugerencias para primeros pasos: 1. Use la ventana del Explorador de soluciones para agregar y administrar archivos
-//   2. Use la ventana de Team Explorer para conectar con el control de código fuente
-//   3. Use la ventana de salida para ver la salida de compilación y otros mensajes
-//   4. Use la ventana Lista de errores para ver los errores
-//   5. Vaya a Proyecto > Agregar nuevo elemento para crear nuevos archivos de código, o a Proyecto > Agregar elemento existente para agregar archivos de código existentes al proyecto
-//   6. En el futuro, para volver a abrir este proyecto, vaya a Archivo > Abrir > Proyecto y seleccione el archivo .sln
