@@ -13,16 +13,6 @@ Cell::Cell(int x, int y)
 	isOutside = false;
 }
 
-int Cell::getX()
-{
-	return x;
-}
-
-int Cell::getY()
-{
-	return y;
-}
-
 void Cell::setHeight(float height)
 {
 	this->height = height;
