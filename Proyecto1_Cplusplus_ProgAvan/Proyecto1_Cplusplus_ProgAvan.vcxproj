@@ -140,6 +140,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Astar.cpp" />
     <ClCompile Include="Cell.cpp" />
     <ClCompile Include="Map.cpp" />
     <ClCompile Include="MapManager.cpp" />
@@ -147,6 +148,7 @@
     <ClCompile Include="Proyecto1_Cplusplus_ProgAvan.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Astar.h" />
     <ClInclude Include="Cell.h" />
     <ClInclude Include="FastNoiseLite.h" />
     <ClInclude Include="Map.h" />

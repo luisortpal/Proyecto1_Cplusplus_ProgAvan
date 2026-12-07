@@ -7,12 +7,15 @@ private:
 	float height;
 	float movementDificulty;
 	bool isOutside;
+	
 
 	//TODO: change to object pointer
 	void* object;
 	//TODO: change to player pointer
 	void* player;
 public:
+	int debug;
+
 
 	Cell(int x, int y);
 
