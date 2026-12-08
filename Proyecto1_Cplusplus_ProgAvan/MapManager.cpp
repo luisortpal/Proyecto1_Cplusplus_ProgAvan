@@ -126,7 +126,7 @@ bool MapManager::getSubMap(const Cell* cornerA, const Cell* cornerB, Map* map, i
     return returnValue;
 }
 
-Cell * MapManager::findCellbyObject(const void* object)
+Cell * MapManager::findCellbyObject(const Object* object)
 {
     Cell * returnValue = nullptr;
 
@@ -143,7 +143,7 @@ Cell * MapManager::findCellbyObject(const void* object)
     return returnValue;
 }
 
-Cell * MapManager::findCellbyPlayer(const void* player)
+Cell * MapManager::findCellbyPlayer(const Player* player)
 {
     Cell * returnValue = nullptr;
 
@@ -212,7 +212,7 @@ std::vector<Cell *> MapManager::getPOIinRadius(int x, int y, int radius)
     return returnValue;
 }
 
-int MapManager::placeOnRandomCell(void* object, void* player)
+int MapManager::placeOnRandomCell(Object* object, Player* player)
 {
     int returnValue = 0;
     Cell* randomCell = this->getRandomCell();;

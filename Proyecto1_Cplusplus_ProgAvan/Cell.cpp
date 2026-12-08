@@ -84,34 +84,34 @@ std::string Cell::toString()
 	return returnValue;
 }
 
-void* Cell::getPlayer()
+Player* Cell::getPlayer()
 {
 	return player;
 }
 
-void* Cell::getObject()
+Object* Cell::getObject()
 {
 	return object;
 }
 
-bool Cell::setPlayer(void* player)
+bool Cell::setPlayer(Player* player)
 {
 	bool returnValue = false;
 
 	if (this->player == nullptr) {
-		this->player == player;
+		this->player = player;
 		returnValue = true;
 	}
 
 	return returnValue;
 }
 
-bool Cell::setObject(void* object)
+bool Cell::setObject(Object* object)
 {
 	bool returnValue = false;
 
 	if (this->object == nullptr) {
-		this->object == object;
+		this->object = object;
 		returnValue = true;
 	}
 
