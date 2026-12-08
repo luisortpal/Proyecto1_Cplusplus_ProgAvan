@@ -7,6 +7,7 @@ MapManager* MapManager::instance = nullptr;
 
 MapManager::MapManager()
 {
+    borderRadious = 0;
     baseMap = nullptr;
     noiseGenerator = MapNoise::getInstance();
 }
