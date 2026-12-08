@@ -50,7 +50,7 @@ bool Map::setupMemory(int newWidth, int newHeight, bool cleanInternalCells)
         if(cleanInternalCells){
             this->cleanCellsMemory();
         }
-        this->cells == nullptr;
+        this->cells = nullptr;
     }
     this->width = newWidth;
     this->height = newHeight;

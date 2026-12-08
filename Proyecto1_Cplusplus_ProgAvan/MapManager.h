@@ -3,6 +3,9 @@
 #include "MapNoise.h"
 #include "Map.h"
 
+class Object;
+class Player;
+
 class MapManager
 {
 private:
@@ -40,8 +43,8 @@ public:
 
     bool getSubMap(const Cell * cornerA, const Cell * cornerB, Map * map, int padding);
 
-    Cell * findCellbyObject(const void * object);
-    Cell * findCellbyPlayer(const void * player);
+    Cell * findCellbyObject(const Object * object);
+    Cell * findCellbyPlayer(const Player * player);
     Cell * getCellByIndex(int x, int y);
     Cell * getRandomCell();
 
@@ -49,6 +52,6 @@ public:
     std::vector<Cell *> getPOIinRadius(int x, int y, int radius);
 
     //Returns a bit mask -> 00 = no success - 01 = object success - 10 = player success - 11 = both success
-    int placeOnRandomCell(void * object, void * player);
+    int placeOnRandomCell(Object * object, Player * player);
 };
 

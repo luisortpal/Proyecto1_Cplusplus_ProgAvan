@@ -1,5 +1,9 @@
 #pragma once
 #include <string>
+
+class Object;
+class Player;
+
 class Cell
 {
 private:
@@ -8,11 +12,8 @@ private:
 	float movementDificulty;
 	bool isOutside;
 	
-
-	//TODO: change to object pointer
-	void* object;
-	//TODO: change to player pointer
-	void* player;
+	Object* object;
+	Player* player;
 public:
 	int debug;
 
@@ -27,11 +28,11 @@ public:
 
 	std::string toString();
 
-	void* getPlayer();
-	void* getObject();
+	Player* getPlayer();
+	Object* getObject();
 
-	bool setPlayer(void* player);
-	bool setObject(void* object);
+	bool setPlayer(Player* player);
+	bool setObject(Object* object);
 
 	void setOutside(bool isOutside);
 	bool getOutside();
