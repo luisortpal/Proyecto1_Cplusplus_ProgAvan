@@ -63,17 +63,6 @@ float Astar::calculateCostfromAtoB(Map* map, Cell* cellA, Cell* cellB)
                 std::vector<bool>(map->getHeight(), false)
             );
 
-#if DEBUGPAINT == 1
-            // Parents, stores the coordinates of the node from which we arrived at each position
-            std::vector<std::vector<std::pair<int, int>>> parents(
-                map->getWidth(),
-                std::vector<std::pair<int, int>>(
-                    map->getHeight(),
-                    { -1, -1 }
-                )
-            );
-#endif
-
             // Initialize start node cost
             gCosts[startX][startY] = 0.0f;
 
@@ -101,20 +90,6 @@ float Astar::calculateCostfromAtoB(Map* map, Cell* cellA, Cell* cellB)
                 if (x == endX && y == endY)
                 {
                     returnValue = current.gCost;
-#if DEBUGPAINT == 1
-                    int pathX = endX;
-                    int pathY = endY;
-
-                    while (pathX != -1 && pathY != -1)
-                    {
-                        map->cells[pathX][pathY]->debug = 1;
-
-                        auto parent = parents[pathX][pathY];
-
-                        pathX = parent.first;
-                        pathY = parent.second;
-                    }
-#endif
                 } else {
 
                     // Explore neighboring cells.
@@ -146,9 +121,7 @@ float Astar::calculateCostfromAtoB(Map* map, Cell* cellA, Cell* cellB)
                         if (tentativeG < gCosts[nx][ny])
                         {
                             gCosts[nx][ny] = tentativeG;
-#if DEBUGPAINT == 1
-                            parents[nx][ny] = { x, y };
-#endif
+
                             Node next{};
                             next.cell = neighbor;
                             next.x = nx;
@@ -170,7 +143,7 @@ float Astar::calculateCostfromAtoB(Map* map, Cell* cellA, Cell* cellB)
 Cell* Astar::traversefromAtoB(Map* map, Cell* cellA, Cell* cellB, float movementValue)
 {
     Cell* returnValue = nullptr;
-#if DEBUGPAINT == 1
+
     // Parents, stores the coordinates of the node from which we arrived at each position
     std::vector<std::vector<std::pair<int, int>>> parents(
         map->getWidth(),
@@ -179,7 +152,7 @@ Cell* Astar::traversefromAtoB(Map* map, Cell* cellA, Cell* cellB, float movement
             { -1, -1 }
         )
     );
-#endif
+
     if (map != nullptr && cellA != nullptr && cellB != nullptr && cellA != cellB && movementValue > 0) {
         int startX = -1, startY = -1;
         int endX = -1, endY = -1;
@@ -270,9 +243,7 @@ Cell* Astar::traversefromAtoB(Map* map, Cell* cellA, Cell* cellB, float movement
                     {
                         gCosts[nx][ny] = tentativeG;
 
-#if DEBUGPAINT == 1
                         parents[nx][ny] = { x, y };
-#endif
 
                         Node next{};
                         next.cell = neighbor;
@@ -286,22 +257,22 @@ Cell* Astar::traversefromAtoB(Map* map, Cell* cellA, Cell* cellB, float movement
                 }
             }
         }
-#if DEBUGPAINT == 1
-        int pathX = -1;
-        int pathY = -1;
+        if (shouldPaintPath) {
+            int pathX = -1;
+            int pathY = -1;
 
-        map->findCoordinates(returnValue, &pathX, &pathY);
+            map->findCoordinates(returnValue, &pathX, &pathY);
 
-        while (pathX != -1 && pathY != -1)
-        {
-            map->cells[pathX][pathY]->debug = 2;
+            while (pathX != -1 && pathY != -1)
+            {
+                map->cells[pathX][pathY]->WasTraversed();
 
-            auto parent = parents[pathX][pathY];
+                auto parent = parents[pathX][pathY];
 
-            pathX = parent.first;
-            pathY = parent.second;
+                pathX = parent.first;
+                pathY = parent.second;
+            }
         }
-#endif
     }
 
     return returnValue;
@@ -309,8 +280,14 @@ Cell* Astar::traversefromAtoB(Map* map, Cell* cellA, Cell* cellB, float movement
 
 Astar::Astar()
 {
+    shouldPaintPath = false;
 }
 
 Astar::~Astar()
 {
+}
+
+void Astar::setPaint(bool shouldPaint)
+{
+    shouldPaintPath = shouldPaint;
 }

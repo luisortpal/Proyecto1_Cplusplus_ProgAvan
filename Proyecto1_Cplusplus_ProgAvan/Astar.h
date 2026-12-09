@@ -4,6 +4,7 @@
 class Astar
 {
 private:
+	bool shouldPaintPath;
 	float heuristic(int startX, int startY, int endX, int endY);
 
 	const int dx[4] = { 0, 0, -1, 1 };
@@ -15,4 +16,6 @@ public:
 
 	Astar();
 	~Astar();
+
+	void setPaint(bool shouldPaint);
 };

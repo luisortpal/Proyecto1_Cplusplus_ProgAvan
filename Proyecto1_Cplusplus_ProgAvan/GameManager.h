@@ -53,6 +53,8 @@ public:
 
     void update();
 
+    void UpdatePlayerPathVisibility(bool shouldShowPaths);
+
     void showMap();
 };
 
