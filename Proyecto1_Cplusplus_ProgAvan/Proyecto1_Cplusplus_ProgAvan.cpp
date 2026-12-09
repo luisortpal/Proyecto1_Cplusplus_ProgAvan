@@ -11,21 +11,16 @@ int main()
 {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
-    MenuManager test;
+    MenuManager menu;
     Player* testp = new Player();
+    
+    GameManager* manager = manager->getInstance();
+    manager->UpdatePlayerPathVisibility(ConfigVars::shouldShowPaths);
 
-    while (test.StartMenu()) {
-        
-        GameManager* manager = manager->getInstance();
+    while (menu.StartMenu()) {
         manager->start(50, 150, 3, 3, 120, 28);
-        manager->UpdatePlayerPathVisibility(true);
-        manager->showMap();
-        manager->update();
-        manager->showMap();
-        manager->UpdatePlayerPathVisibility(false);
-        manager->update();
-        manager->showMap();
-        
-        test.EndMenu(testp);
+        manager->handleGame();
+        menu.EndMenu(testp);
     }
+    delete testp;
 }

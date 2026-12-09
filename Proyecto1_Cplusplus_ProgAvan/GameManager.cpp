@@ -2,6 +2,9 @@
 #include <cstdlib>
 #include <omp.h>
 #include <iostream>
+#include <conio.h>
+#include "Barbarian.h"
+#include "Thief.h"
 
 GameManager* GameManager::instance = nullptr;
 
@@ -9,6 +12,7 @@ GameManager::GameManager()
 {
     pathing = new Astar();
     mapManager = MapManager::getInstance();
+    combatManager = new CombatManager();
 }
 
 /* Singleton reference */
@@ -89,13 +93,26 @@ void GameManager::startPlayers(int totalPlayers, int playerInventorySize, int pl
 
 
     for (int i = 0; i < totalPlayers; i++) {
-        playerLife = rand() % 40 + 10;
-        playerArmor = rand() % 5;
-        playerStrength = rand() % 10 + 4;
-        playerSpeed = rand() % 40 + 10;
-        playerRangeVision = rand() % 5 + 20;
-        playerRandomStats = Stats(playerLife, playerArmor, playerStrength, playerSpeed, playerRangeVision);
-        players.push_back(new Player(i, "basePlayer", playerLife, playerRandomStats, playerBuffSize, playerInventorySize));
+        if (rand() % 2 == 0) {
+            playerLife = rand() % 40 + 10;
+            playerArmor = rand() % 5;
+            playerStrength = rand() % 10 + 4;
+            playerSpeed = rand() % 20 + 5;
+            playerRangeVision = rand() % 5 + 10;
+            playerRandomStats = Stats(playerLife, playerArmor, playerStrength, playerSpeed, playerRangeVision);
+            Buff barbarianBuff = Buff(Stats(10,1,5,5,0), rand() % 3 + 1);
+            players.push_back(new Barbarian(i, "barbarian", playerLife, playerRandomStats, playerBuffSize, playerInventorySize, barbarianBuff));
+
+        }
+        else {
+            playerLife = rand() % 20 + 10;
+            playerArmor = rand() % 10;
+            playerStrength = rand() % 5 + 2;
+            playerSpeed = rand() % 40 + 10;
+            playerRangeVision = rand() % 5 + 20;
+            playerRandomStats = Stats(playerLife, playerArmor, playerStrength, playerSpeed, playerRangeVision);
+            players.push_back(new Thief(i, "thief", playerLife, playerRandomStats, playerBuffSize, playerInventorySize));
+        }
     }
 }
 
@@ -238,6 +255,12 @@ std::vector<Cell*> GameManager::shortCellsByAttractiveness(std::vector<Cell*> ce
                     cellBstats = b->getPlayer()->getCurrentStats();
                 }
             }
+            if (a->getOutside()) {
+                cellAstatTotal -= 30;
+            }
+            if (b->getOutside()) {
+                cellBstatTotal -= 30;
+            }
             cellAstatTotal += (cellAstats.life + cellAstats.armor + cellAstats.strength + cellAstats.speed + cellAstats.range_vision) * isAPlayer;
             cellBstatTotal += (cellBstats.life + cellBstats.armor + cellBstats.strength + cellBstats.speed + cellBstats.range_vision) * isBPlayer;
             return cellAstatTotal > cellBstatTotal;
@@ -279,7 +302,9 @@ bool GameManager::handlePlayerTurn(Player* player) {
         Cell* playerTarget = pathing->traversefromAtoB(closestPOIMap, playerPosition, closestPOI, player->getCurrentStats().speed);
         if (playerTarget) {
             bool shouldCombatStart = MovePlayerToCell(playerPosition, playerTarget);
-            //Start combat 
+            if (shouldCombatStart) {
+                combatManager->RunCombat(player, playerTarget->getPlayer());
+            }
         }
     } else {
         Map toCenterSubMap = Map();
@@ -288,6 +313,9 @@ bool GameManager::handlePlayerTurn(Player* player) {
         if (playerTarget) {
             bool shouldCombatStart = MovePlayerToCell(playerPosition, playerTarget);
             //Start combat? (shouldn't be reachable)
+            if (shouldCombatStart) {
+                combatManager->RunCombat(player, playerTarget->getPlayer());
+            }
         }
     }
 
@@ -301,7 +329,7 @@ bool GameManager::handlePlayerTurn(Player* player) {
 }
 
 /* Handle player logic on the map. Update map as the last step*/
-void GameManager::update()
+bool GameManager::update()
 {
     mapManager->update();
 
@@ -315,11 +343,23 @@ void GameManager::update()
     for (Player* player : players)
     {
         if (handlePlayerTurn(player)) {
+            Cell* playerCell = mapManager->findCellbyPlayer(player);
             playersAlive++;
+            if (playerCell->getOutside()) {
+                player->damagePlayer(2);
+            }
+            if (player->isDead()) {
+                playerCell->setPlayer(nullptr);
+            }
         }
     }
-    std::cout << "Current Players alive: " << playersAlive << "\n";
     
+    std::cout << "Current Players alive: " << playersAlive << "\n";
+    if (playersAlive <= 1) {
+        return true;
+    }
+
+    return false;
 }
 
 void GameManager::UpdatePlayerPathVisibility(bool shouldShowPaths)
@@ -330,4 +370,29 @@ void GameManager::UpdatePlayerPathVisibility(bool shouldShowPaths)
 void GameManager::showMap()
 {
     std::cout << mapManager->toString();
+}
+
+void GameManager::handleGame() {
+    std::cout << "Game Started!\n";
+    this->showMap();
+    while (true)
+    {
+        char key = _getch();
+
+        if (key == 27) //ESC
+        {
+            std::cout << "Game canceled, returning to menu...\n";
+            break;
+        }
+        else if (key == 13) // ENTER
+        {
+            bool isGamefinished = this->update();
+            this->showMap();
+
+            if (isGamefinished) {
+                std::cout << "Game Finished!\n";
+                break;
+            }
+        }
+    }
 }
