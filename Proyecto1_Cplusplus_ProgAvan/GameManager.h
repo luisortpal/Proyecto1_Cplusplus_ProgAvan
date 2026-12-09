@@ -3,6 +3,7 @@
 #include "Astar.h"
 #include "Player.h"
 #include "Object.h"
+#include "CombatManager.h"
 
 class GameManager
 {
@@ -10,6 +11,7 @@ private:
     GameManager();
     static GameManager* instance;
 
+    CombatManager* combatManager;
     MapManager* mapManager;
     Astar* pathing;
 
@@ -51,10 +53,11 @@ public:
      * @return true by default, false in case of error (memory management or otherwise).
      */
 
-    void update();
+    bool update();
 
     void UpdatePlayerPathVisibility(bool shouldShowPaths);
 
     void showMap();
+    void handleGame();
 };
 

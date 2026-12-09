@@ -10,12 +10,9 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
     GameManager* manager = manager->getInstance();
-    manager->start(50,150,3,3,120,28);
     manager->UpdatePlayerPathVisibility(true);
-    manager->showMap();
-    manager->update();
-    manager->showMap();
-    manager->UpdatePlayerPathVisibility(false);
-    manager->update();
-    manager->showMap();
+    while (true) {
+        manager->start(50, 150, 3, 3, 120, 28);
+        manager->handleGame();
+    }
 }
