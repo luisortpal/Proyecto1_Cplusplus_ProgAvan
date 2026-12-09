@@ -200,10 +200,10 @@ bool Player::addBuffFromConsumableObject(Object* obj)
 {
 	ConsumableObject* consumable_ptr = dynamic_cast<ConsumableObject*>(obj);
 
-	if (consumable_ptr != nullptr && consumable_ptr->getBuffPointer() != nullptr) {
+	if (consumable_ptr != nullptr) {
 		vector<Object*>::iterator it = find(equipment.begin(), equipment.end(), obj);
 
-		if (it != equipment.end() && addBuff(*consumable_ptr->getBuffPointer())) {
+		if (it != equipment.end() && addBuff(consumable_ptr->getBuff())) {
 			removeObjectAt(it);
 			return true;
 		}

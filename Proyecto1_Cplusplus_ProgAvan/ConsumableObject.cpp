@@ -1,26 +1,21 @@
 #include "ConsumableObject.h"
 
-ConsumableObject::ConsumableObject() : Object(), applied_buff(nullptr) {}
+ConsumableObject::ConsumableObject() : Object(), applied_buff() {}
 
-ConsumableObject::ConsumableObject(Buff* buff_ptr) : Object(), applied_buff(buff_ptr){}
+ConsumableObject::ConsumableObject(const Buff& new_buff) : Object(), applied_buff(new_buff){}
 
-ConsumableObject::ConsumableObject(int id, string name, Player* player, Buff* buff) : Object(id, name, player), applied_buff(buff) {}
+ConsumableObject::ConsumableObject(int id, string name, Player* player, const Buff& new_buff) : Object(id, name, player), applied_buff(new_buff) {}
 
 ConsumableObject::~ConsumableObject()
 {
-	delete applied_buff;
-	applied_buff = nullptr;
 }
 
-Buff* ConsumableObject::getBuffPointer()
+Buff ConsumableObject::getBuff()
 {
 	return applied_buff;
 }
 
-void ConsumableObject::setBuffPointer(Buff* new_buff)
+void ConsumableObject::setBuff(const Buff& new_buff)
 {
-	if (applied_buff != new_buff) {
-		delete applied_buff;
-		applied_buff = new_buff;
-	}
+	applied_buff = new_buff;
 }

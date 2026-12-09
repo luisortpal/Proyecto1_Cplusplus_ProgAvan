@@ -7,13 +7,13 @@ class Player;
 
 class ConsumableObject : public Object {
 private:
-	Buff* applied_buff;
+	Buff applied_buff;
 
 public:
 	ConsumableObject();
-	ConsumableObject(Buff* buff);
-	ConsumableObject(int id, string name, Player* player, Buff* buff);
+	ConsumableObject(const Buff& new_buff);
+	ConsumableObject(int id, string name, Player* player, const Buff& buff);
 	~ConsumableObject();
-	Buff* getBuffPointer();
-	void setBuffPointer(Buff* new_buff);
+	Buff getBuff();
+	void setBuff(const Buff& new_buff);
 };

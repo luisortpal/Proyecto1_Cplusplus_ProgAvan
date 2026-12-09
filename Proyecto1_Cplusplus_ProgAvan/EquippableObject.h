@@ -11,9 +11,9 @@ private:
 
 public:
 	EquippableObject();
-	EquippableObject(Stats buff_ptr);
-	EquippableObject(int id, string name, Player* player, Stats buff);
+	EquippableObject(const Stats& buff);
+	EquippableObject(int id, string name, Player* player, const Stats& buff);
 	~EquippableObject();
 	Stats getPassiveBuffs();
-	void setPassiveBuffs(Stats new_buff);
+	void setPassiveBuffs(const Stats& new_buff);
 };
