@@ -9,6 +9,22 @@
 #include "Barbarian.h"
 #include "Thief.h"
 #include "CombatManager.h"
+#include "MenuManager.h"
+
+void MenuTest() {
+    MenuManager test;
+    Player* winner = new Player();
+
+    while (test.StartMenu()) {
+        while (test.EndMenu(winner)) {
+
+            delete winner;
+            winner = new Player(rand()%10, "another one", 10, Stats(), ConfigVars::max_buff_size, ConfigVars::max_equipment_size);
+        }
+    }
+
+    delete winner;
+}
 
 int main()
 {
@@ -18,6 +34,10 @@ int main()
     Map submap = Map();
     Astar astar = Astar();
 
+    
+    MenuTest();
+
+    /*
     int none;
 
     manager->start(120, 28);
@@ -42,5 +62,5 @@ int main()
         }
 
         std::cin >> none;
-    }
+    }*/
 }

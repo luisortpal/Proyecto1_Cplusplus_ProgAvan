@@ -144,11 +144,13 @@
     <ClCompile Include="Barbarian.cpp" />
     <ClCompile Include="Cell.cpp" />
     <ClCompile Include="CombatManager.cpp" />
+    <ClCompile Include="ConfigVars.cpp" />
     <ClCompile Include="ConsumableObject.cpp" />
     <ClCompile Include="EquippableObject.cpp" />
     <ClCompile Include="Map.cpp" />
     <ClCompile Include="MapManager.cpp" />
     <ClCompile Include="MapNoise.cpp" />
+    <ClCompile Include="MenuManager.cpp" />
     <ClCompile Include="Object.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Proyecto1_Cplusplus_ProgAvan.cpp" />
@@ -160,6 +162,7 @@
     <ClInclude Include="Buff.h" />
     <ClInclude Include="Cell.h" />
     <ClInclude Include="CombatManager.h" />
+    <ClInclude Include="ConfigVars.h" />
     <ClInclude Include="ConsumableObject.h" />
     <ClInclude Include="EquippableObject.h" />
     <ClInclude Include="FastNoiseLite.h" />
@@ -167,6 +170,7 @@
     <ClInclude Include="MapManager.h" />
     <ClInclude Include="MapNoise.h" />
     <ClInclude Include="MapUtils.h" />
+    <ClInclude Include="MenuManager.h" />
     <ClInclude Include="Object.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Stats.h" />
