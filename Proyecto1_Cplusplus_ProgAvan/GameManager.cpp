@@ -70,7 +70,7 @@ void GameManager::startObjects(int totalObjects)
             objectRangeVision = rand() % 30;
             objectRandomStats = Stats(objectLife, objectArmor, objectStrength, objectSpeed, objectRangeVision);
             //FIXME: shouldn't initialise uncontroled memory like this, very dangerous
-            Buff* consumableObjectBuff = new Buff(objectRandomStats, rand() % 3 + 1);
+            Buff consumableObjectBuff = Buff(objectRandomStats, rand() % 3 + 1);
             generatedObject = new ConsumableObject(consumableObjectBuff);
         }
 
@@ -213,7 +213,7 @@ std::vector<Cell*> GameManager::shortCellsByAttractiveness(std::vector<Cell*> ce
             int isAPlayer = 1;
             int isBPlayer = 1;
             if (isAConsumable) {
-                cellAstats = isAConsumable->getBuffPointer()->modifier;
+                cellAstats = isAConsumable->getBuff().modifier;
                 cellAstatTotal = -30;
             }
             else if (isAEquipable) {
@@ -226,7 +226,7 @@ std::vector<Cell*> GameManager::shortCellsByAttractiveness(std::vector<Cell*> ce
                 }
             }
             if (isBConsumable) {
-                cellBstats = isBConsumable->getBuffPointer()->modifier;
+                cellBstats = isBConsumable->getBuff().modifier;
                 cellBstatTotal = -30;
             }
             else if (isBEquipable) {
