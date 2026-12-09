@@ -11,13 +11,11 @@ private:
 	float height;
 	float movementDificulty;
 	bool isOutside;
+	bool wasTraversed;
 	
 	Object* object;
 	Player* player;
 public:
-	int debug;
-
-
 	Cell(int x, int y);
 
 	void setHeight(float height);
@@ -36,6 +34,8 @@ public:
 
 	void setOutside(bool isOutside);
 	bool getOutside();
+
+	void WasTraversed();
 
 };
 

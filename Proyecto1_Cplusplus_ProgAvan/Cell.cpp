@@ -11,7 +11,7 @@ Cell::Cell(int x, int y)
 	object = nullptr;
 	player = nullptr;
 	isOutside = false;
-	debug = 0;
+	wasTraversed = false;
 }
 
 void Cell::setHeight(float height)
@@ -26,7 +26,7 @@ float Cell::getMovementDificulty()
 
 void Cell::update()
 {
-	debug = 0;
+	wasTraversed = false;
 	movementDificulty = abs(height) + 1;
 	if(isOutside){
 		movementDificulty += 1;
@@ -70,11 +70,8 @@ std::string Cell::toString()
 		color = ANSI_COLOR_CODE(CONSOLE_FRONT_MAGENTA, CONSOLE_BACK_BLACK);
 	}
 
-	if (this->debug == 1) {
+	if (this->wasTraversed) {
 		color = ANSI_COLOR_CODE(CONSOLE_FRONT_BRIGHT_YELLOW, CONSOLE_BACK_BLACK);
-	}
-	if (this->debug == 2) {
-		color = ANSI_COLOR_CODE(CONSOLE_FRONT_RED, CONSOLE_BACK_BLACK);
 	}
 
 	returnValue.append(color);
@@ -124,4 +121,9 @@ void Cell::setOutside(bool isOutside){
 
 bool Cell::getOutside(){
 	return this->isOutside;
+}
+
+void Cell::WasTraversed()
+{
+	wasTraversed = true;
 }

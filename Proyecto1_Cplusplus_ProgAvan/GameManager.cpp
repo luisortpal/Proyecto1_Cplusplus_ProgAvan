@@ -303,6 +303,8 @@ bool GameManager::handlePlayerTurn(Player* player) {
 /* Handle player logic on the map. Update map as the last step*/
 void GameManager::update()
 {
+    mapManager->update();
+
     std::random_device rd;
     std::mt19937 gen(rd());
     
@@ -317,7 +319,12 @@ void GameManager::update()
         }
     }
     std::cout << "Current Players alive: " << playersAlive << "\n";
-    mapManager->update();
+    
+}
+
+void GameManager::UpdatePlayerPathVisibility(bool shouldShowPaths)
+{
+    pathing->setPaint(shouldShowPaths);
 }
 
 void GameManager::showMap()
