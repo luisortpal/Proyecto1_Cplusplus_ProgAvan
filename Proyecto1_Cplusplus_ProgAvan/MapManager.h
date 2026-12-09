@@ -47,6 +47,8 @@ public:
     Cell * findCellbyPlayer(const Player * player);
     Cell * getCellByIndex(int x, int y);
     Cell * getRandomCell();
+    Cell * getPlayerFreeCellNearby(Cell * cell);
+    Cell * getMapCenter();
 
     std::vector<Cell *> getPOIinRadius(Cell* center, int radius);
     std::vector<Cell *> getPOIinRadius(int x, int y, int radius);

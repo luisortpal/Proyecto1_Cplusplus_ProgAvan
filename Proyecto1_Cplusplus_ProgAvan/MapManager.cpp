@@ -180,6 +180,28 @@ Cell* MapManager::getRandomCell()
     return this->baseMap->cells[x][y];
 }
 
+Cell* MapManager::getPlayerFreeCellNearby(Cell* cell)
+{
+    Cell* returnValue = nullptr;
+    int origX, origY;
+    if (findCoordinates(cell, &origX, &origY)) {
+        for (int x = -1; x < 2 && returnValue == nullptr; x++) {
+            for (int y = -1; y < 2 && returnValue == nullptr; y++) {
+                Cell* nearbyCell = getCellByIndex(origX + x, origY + y);
+                if (nearbyCell != nullptr && nearbyCell->getPlayer() == nullptr) {
+                    returnValue = nearbyCell;
+                }
+            }
+        }
+    }
+    return returnValue;
+}
+
+Cell* MapManager::getMapCenter()
+{
+    return this->baseMap->cells[this->baseMap->getWidth()/2][this->baseMap->getHeight()/2];
+}
+
 std::vector<Cell*> MapManager::getPOIinRadius(Cell* center, int radius)
 {
     int x, y;
@@ -200,7 +222,7 @@ std::vector<Cell *> MapManager::getPOIinRadius(int x, int y, int radius)
             int dx = i - x;
             int dy = j - y;
 
-            if (dx * dx + dy * dy <= radius * radius) {
+            if ((dx * dx + dy * dy <= radius * radius) && (dx != 0 && dy != 0)) {
                 void* object = this->baseMap->cells[i][j]->getObject();
                 void* player = this->baseMap->cells[i][j]->getPlayer();
                 if (object != nullptr || player != nullptr) {

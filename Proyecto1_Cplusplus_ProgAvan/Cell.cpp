@@ -98,7 +98,7 @@ bool Cell::setPlayer(Player* player)
 {
 	bool returnValue = false;
 
-	if (this->player == nullptr) {
+	if (this->player == nullptr || player == nullptr) {
 		this->player = player;
 		returnValue = true;
 	}
@@ -110,7 +110,7 @@ bool Cell::setObject(Object* object)
 {
 	bool returnValue = false;
 
-	if (this->object == nullptr) {
+	if (this->object == nullptr || object == nullptr) {
 		this->object = object;
 		returnValue = true;
 	}
