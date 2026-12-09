@@ -146,6 +146,7 @@
     <ClCompile Include="CombatManager.cpp" />
     <ClCompile Include="ConsumableObject.cpp" />
     <ClCompile Include="EquippableObject.cpp" />
+    <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="Map.cpp" />
     <ClCompile Include="MapManager.cpp" />
     <ClCompile Include="MapNoise.cpp" />
@@ -163,6 +164,7 @@
     <ClInclude Include="ConsumableObject.h" />
     <ClInclude Include="EquippableObject.h" />
     <ClInclude Include="FastNoiseLite.h" />
+    <ClInclude Include="GameManager.h" />
     <ClInclude Include="Map.h" />
     <ClInclude Include="MapManager.h" />
     <ClInclude Include="MapNoise.h" />
