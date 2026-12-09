@@ -63,7 +63,14 @@
     <ClCompile Include="Thief.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
+<<<<<<< HEAD
     <ClCompile Include="GameManager.cpp">
+=======
+    <ClCompile Include="MenuManager.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="ConfigVars.cpp">
+>>>>>>> MenuManager
       <Filter>Archivos de origen</Filter>
     </ClCompile>
   </ItemGroup>
@@ -116,7 +123,14 @@
     <ClInclude Include="Thief.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
+<<<<<<< HEAD
     <ClInclude Include="GameManager.h">
+=======
+    <ClInclude Include="MenuManager.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="ConfigVars.h">
+>>>>>>> MenuManager
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
   </ItemGroup>

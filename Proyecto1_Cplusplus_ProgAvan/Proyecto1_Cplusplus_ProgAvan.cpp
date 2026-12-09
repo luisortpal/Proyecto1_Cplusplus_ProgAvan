@@ -4,18 +4,28 @@
 #include <iostream>
 #include <windows.h>
 #include "GameManager.h"
+#include "MenuManager.h"
+#include "ConfigVars.h"
 
 int main()
 {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
-    GameManager* manager = manager->getInstance();
-    manager->start(50,150,3,3,120,28);
-    manager->UpdatePlayerPathVisibility(true);
-    manager->showMap();
-    manager->update();
-    manager->showMap();
-    manager->UpdatePlayerPathVisibility(false);
-    manager->update();
-    manager->showMap();
+    MenuManager test;
+    Player* testp = new Player();
+
+    while (test.StartMenu()) {
+        
+        GameManager* manager = manager->getInstance();
+        manager->start(50, 150, 3, 3, 120, 28);
+        manager->UpdatePlayerPathVisibility(true);
+        manager->showMap();
+        manager->update();
+        manager->showMap();
+        manager->UpdatePlayerPathVisibility(false);
+        manager->update();
+        manager->showMap();
+        
+        test.EndMenu(testp);
+    }
 }
