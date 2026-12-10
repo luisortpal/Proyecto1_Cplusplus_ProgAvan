@@ -12,16 +12,16 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
     MenuManager menu;
-    Player* testp = new Player();
+    Player* winner = nullptr;
     
     GameManager* manager = manager->getInstance();
     
     while (menu.StartMenu()) {
         manager->UpdatePlayerPathVisibility(ConfigVars::shouldShowPaths);
-        manager->start(50, 150, 3, 3, 120, 28);
-        manager->handleGame();
-        menu.EndMenu(testp);
+        manager->start();
+        winner = manager->handleGame();
+        if (winner != nullptr) {
+            menu.EndMenu(winner);
+        }
     }
-
-    delete testp;
 }

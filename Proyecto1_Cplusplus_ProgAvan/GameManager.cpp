@@ -5,6 +5,7 @@
 #include <conio.h>
 #include "Barbarian.h"
 #include "Thief.h"
+#include "ConfigVars.h"
 
 GameManager* GameManager::instance = nullptr;
 
@@ -82,7 +83,7 @@ void GameManager::startObjects(int totalObjects)
     }
 }
 
-void GameManager::startPlayers(int totalPlayers, int playerInventorySize, int playerBuffSize)
+void GameManager::startPlayers(int totalPlayers, int totalBarbarians, int totalThiefs, int playerInventorySize, int playerBuffSize)
 {
     int playerLife = 0;
     int playerArmor = 0;
@@ -91,28 +92,35 @@ void GameManager::startPlayers(int totalPlayers, int playerInventorySize, int pl
     int playerRangeVision = 0;
     Stats playerRandomStats(0, 0, 0, 0, 0);
 
+    for(int i = 0; i < totalBarbarians; i++){
+        playerLife = rand() % 40 + 10;
+        playerArmor = rand() % 5;
+        playerStrength = rand() % 10 + 4;
+        playerSpeed = rand() % 20 + 5;
+        playerRangeVision = rand() % 5 + 10;
+        playerRandomStats = Stats(playerLife, playerArmor, playerStrength, playerSpeed, playerRangeVision);
+        Buff barbarianBuff = Buff(Stats(10,1,5,5,0), rand() % 3 + 1);
+        players.push_back(new Barbarian(i, "barbarian", playerLife, playerRandomStats, playerBuffSize, playerInventorySize, barbarianBuff));
+    }
 
-    for (int i = 0; i < totalPlayers; i++) {
-        if (rand() % 2 == 0) {
-            playerLife = rand() % 40 + 10;
-            playerArmor = rand() % 5;
-            playerStrength = rand() % 10 + 4;
-            playerSpeed = rand() % 20 + 5;
-            playerRangeVision = rand() % 5 + 10;
-            playerRandomStats = Stats(playerLife, playerArmor, playerStrength, playerSpeed, playerRangeVision);
-            Buff barbarianBuff = Buff(Stats(10,1,5,5,0), rand() % 3 + 1);
-            players.push_back(new Barbarian(i, "barbarian", playerLife, playerRandomStats, playerBuffSize, playerInventorySize, barbarianBuff));
+    for(int i = 0; i < totalThiefs; i++){
+        playerLife = rand() % 20 + 10;
+        playerArmor = rand() % 10;
+        playerStrength = rand() % 5 + 2;
+        playerSpeed = rand() % 40 + 10;
+        playerRangeVision = rand() % 5 + 20;
+        playerRandomStats = Stats(playerLife, playerArmor, playerStrength, playerSpeed, playerRangeVision);
+        players.push_back(new Thief(i, "thief", playerLife, playerRandomStats, playerBuffSize, playerInventorySize));
+    }
 
-        }
-        else {
-            playerLife = rand() % 20 + 10;
-            playerArmor = rand() % 10;
-            playerStrength = rand() % 5 + 2;
-            playerSpeed = rand() % 40 + 10;
-            playerRangeVision = rand() % 5 + 20;
-            playerRandomStats = Stats(playerLife, playerArmor, playerStrength, playerSpeed, playerRangeVision);
-            players.push_back(new Thief(i, "thief", playerLife, playerRandomStats, playerBuffSize, playerInventorySize));
-        }
+    for (int i = 0; i < totalPlayers - (totalBarbarians + totalThiefs); i++) {
+        playerLife = rand() % 30 + 10;
+        playerArmor = rand() % 8;
+        playerStrength = rand() % 7 + 2;
+        playerSpeed = rand() % 30 + 10;
+        playerRangeVision = rand() % 10 + 20;
+        playerRandomStats = Stats(playerLife, playerArmor, playerStrength, playerSpeed, playerRangeVision);
+        players.push_back(new Player(i, "basePlayer", playerLife, playerRandomStats, playerBuffSize, playerInventorySize));
     }
 }
 
@@ -163,17 +171,17 @@ bool GameManager::placeObjectsonMap() {
 }
 
 /* We initialise the ammount of players and objects, afterwards we initialise the map and place the players and objects randomly on it. If an object where to be placed randomly on a player's space then we attempt to give the player the object. This function will remove all previous data*/
-bool GameManager::start(int ammountPlayers, int ammountObjects, int playerInventorySize, int playerBuffSize, int mapWidth, int mapHeight)
+bool GameManager::start()
 {
     bool returnValue = false;
-    if (ammountPlayers > 1 && ammountObjects > 1 && playerInventorySize > 0 && playerBuffSize > 0 && mapWidth > 0 && mapHeight > 0) {
+    if (ConfigVars::num_players > 1 && ConfigVars::num_objects > 1 && ConfigVars::max_equipment_size > 0 && ConfigVars::max_buff_size > 0 && ConfigVars::map_width > 0 && ConfigVars::map_height > 0) {
         this->clearMemory();
 
-        this->startPlayers(ammountPlayers, playerInventorySize, playerBuffSize);
+        this->startPlayers(ConfigVars::num_players, ConfigVars::num_barbarians, ConfigVars::num_thiefs, ConfigVars::max_equipment_size, ConfigVars::max_buff_size);
 
-        this->startObjects(ammountObjects);
+        this->startObjects(ConfigVars::num_objects);
 
-        mapManager->start(mapWidth, mapHeight);
+        mapManager->start(ConfigVars::map_width, ConfigVars::map_height);
 
         returnValue = this->placePlayersonMap() && this->placeObjectsonMap();
     }
@@ -329,8 +337,9 @@ bool GameManager::handlePlayerTurn(Player* player) {
 }
 
 /* Handle player logic on the map. Update map as the last step*/
-bool GameManager::update()
+Player * GameManager::update()
 {
+    Player * returnValue = nullptr;
     mapManager->update();
 
     std::random_device rd;
@@ -343,6 +352,7 @@ bool GameManager::update()
     for (Player* player : players)
     {
         if (handlePlayerTurn(player)) {
+            returnValue = player;
             Cell* playerCell = mapManager->findCellbyPlayer(player);
             playersAlive++;
             if (playerCell->getOutside()) {
@@ -355,11 +365,11 @@ bool GameManager::update()
     }
     
     std::cout << "Current Players alive: " << playersAlive << "\n";
-    if (playersAlive <= 1) {
-        return true;
+    if (playersAlive > 1) {
+        returnValue = nullptr;
     }
 
-    return false;
+    return returnValue;
 }
 
 void GameManager::UpdatePlayerPathVisibility(bool shouldShowPaths)
@@ -372,7 +382,8 @@ void GameManager::showMap()
     std::cout << mapManager->toString();
 }
 
-void GameManager::handleGame() {
+Player * GameManager::handleGame() {
+    Player* returnValue = nullptr;
     std::cout << "Game Started!\n";
     this->showMap();
     while (true)
@@ -386,13 +397,15 @@ void GameManager::handleGame() {
         }
         else if (key == 13) // ENTER
         {
-            bool isGamefinished = this->update();
+            returnValue = this->update();
             this->showMap();
 
-            if (isGamefinished) {
+            if (returnValue != nullptr) {
                 std::cout << "Game Finished!\n";
                 break;
             }
         }
     }
+
+    return returnValue;
 }
