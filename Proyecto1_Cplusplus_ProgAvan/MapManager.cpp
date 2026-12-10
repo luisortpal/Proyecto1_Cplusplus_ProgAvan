@@ -12,11 +12,6 @@ MapManager::MapManager()
     noiseGenerator = MapNoise::getInstance();
 }
 
-bool MapManager::findCoordinates(const Cell* cell, int* x, int* y)
-{
-    return this->baseMap->findCoordinates(cell, x, y);
-}
-
 bool MapManager::copyMapCellPointers(const Map* mapA, Map* mapB, int mapAx, int mapAy)
 {
     bool returnValue = false;
@@ -104,8 +99,8 @@ bool MapManager::getSubMap(const Cell* cornerA, const Cell* cornerB, Map* map, i
     int cornerAx = 0, cornerAy = 0, cornerBx = 0, cornerBy = 0;
     int minX = 0, maxX = 0, minY = 0, maxY = 0;
     if (cornerA != nullptr && cornerB != nullptr && map != nullptr) {
-        if (this->findCoordinates(cornerA, &cornerAx, &cornerAy)) {
-            if (this->findCoordinates(cornerB, &cornerBx, &cornerBy)) {
+        if (this->baseMap->findCoordinates(cornerA, &cornerAx, &cornerAy)) {
+            if (this->baseMap->findCoordinates(cornerB, &cornerBx, &cornerBy)) {
                 minX = std::min(cornerAx, cornerBx);
                 maxX = std::max(cornerAx, cornerBx);
                 minY = std::min(cornerAy, cornerBy);
@@ -184,7 +179,7 @@ Cell* MapManager::getPlayerFreeCellNearby(Cell* cell)
 {
     Cell* returnValue = nullptr;
     int origX, origY;
-    if (findCoordinates(cell, &origX, &origY)) {
+    if (this->baseMap->findCoordinates(cell, &origX, &origY)) {
         for (int x = -1; x < 2 && returnValue == nullptr; x++) {
             for (int y = -1; y < 2 && returnValue == nullptr; y++) {
                 Cell* nearbyCell = getCellByIndex(origX + x, origY + y);
