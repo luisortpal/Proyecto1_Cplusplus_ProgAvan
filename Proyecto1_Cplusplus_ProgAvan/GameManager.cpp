@@ -174,6 +174,8 @@ bool GameManager::placeObjectsonMap() {
 bool GameManager::start()
 {
     bool returnValue = false;
+    int mapWidth = ConfigVars::map_width;
+    int mapHeight = ConfigVars::map_height;
     if (ConfigVars::num_players > 1 && ConfigVars::num_objects > 1 && ConfigVars::max_equipment_size > 0 && ConfigVars::max_buff_size > 0 && ConfigVars::map_width > 0 && ConfigVars::map_height > 0) {
         this->clearMemory();
 
@@ -181,7 +183,7 @@ bool GameManager::start()
 
         this->startObjects(ConfigVars::num_objects);
 
-        mapManager->start(ConfigVars::map_width, ConfigVars::map_height);
+        mapManager->start(mapWidth, mapHeight);
 
         returnValue = this->placePlayersonMap() && this->placeObjectsonMap();
     }
