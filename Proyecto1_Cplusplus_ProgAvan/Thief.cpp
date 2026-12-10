@@ -22,8 +22,13 @@ bool Thief::useSkill(Player* target)
 	Object* stolen_obj = target_equipment[selected_obj];
 
 	if (target->loseObject(stolen_obj)) {
-		if (addObject(stolen_obj)) 
+		if (addObject(stolen_obj)) {
+			if (ConfigVars::showCombatLogs) 
+				cout << "Thief stole " << stolen_obj->getName() << " successfully." << endl;
+			
 			return true;
+		}
+
 		else 
 			target->addObject(stolen_obj);
 	}

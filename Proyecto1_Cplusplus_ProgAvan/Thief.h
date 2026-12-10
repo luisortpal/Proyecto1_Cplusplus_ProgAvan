@@ -1,6 +1,8 @@
 #pragma once
-#include "Player.h"
 #include <cstdlib>
+#include <iostream>
+#include "Player.h"
+#include "ConfigVars.h"
 
 class Thief : public Player
 {

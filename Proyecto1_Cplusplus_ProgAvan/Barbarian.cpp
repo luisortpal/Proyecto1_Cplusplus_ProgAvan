@@ -23,6 +23,12 @@ bool Barbarian::useSkill(Player* target)
 {
     if (!isSkillActive() && addBuff(rage_buff)) {
         rage_active_turns_left = rage_buff.active_turns_left;
+
+        if (ConfigVars::showCombatLogs) {
+            cout << "Rage was activated. For the next " << rage_active_turns_left << " turns the Barbarian will have the following buff:" << endl;
+            cout << rage_buff.modifier << endl;
+        }
+        
         return true;
     }
 

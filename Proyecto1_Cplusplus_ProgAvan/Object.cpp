@@ -8,6 +8,11 @@ Object::~Object()
 {
 }
 
+string Object::getName()
+{
+    return name;
+}
+
 void Object::setOwner(Player* player)
 {
     who_owns_me = player;

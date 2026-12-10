@@ -14,6 +14,6 @@ private:
 	void InfoMenu();
 public:
 	bool StartMenu();
-	bool EndMenu(Player* winner);
+	void EndMenu(Player* winner);
 };
 

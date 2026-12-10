@@ -22,6 +22,7 @@ public:
 	Object();
 	Object(int id, string name, Player* player);
 	virtual ~Object();
+	string getName();
 	Player* getOwner();
 };
 

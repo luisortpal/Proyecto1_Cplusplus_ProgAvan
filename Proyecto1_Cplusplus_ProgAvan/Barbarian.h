@@ -1,5 +1,8 @@
 #pragma once
+#include <iostream>
 #include "Player.h"
+#include "ConfigVars.h"
+
 class Barbarian : public Player
 {
 private:

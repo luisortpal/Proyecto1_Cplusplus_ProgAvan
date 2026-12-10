@@ -218,34 +218,7 @@ bool MenuManager::StartMenu()
     return false;
 }
 
-bool MenuManager::EndMenu(Player* winner)
+void MenuManager::EndMenu(Player* winner)
 {
-    int selected_num = -1;
-
     cout << "The winner is (Id: " << winner->getId() << ", Name: " << winner->getName() << ")"<<endl<<endl;
-
-   /* while (selected_num != 0) {
-        cout << "\t\tEND" << endl;
-        cout << "1. ANOTHER GAME" << endl;
-        cout << "0. RETURN TO MENU" << endl;
-        cout << "Select the number: ";
-        cin >> selected_num;
-
-        switch (selected_num) {
-        case 0:
-            break;
-
-        case 1:
-            return true;
-            break;
-            
-        default:
-            cout << "ERROR: Not a valid option. Try again." << endl;
-            break;
-        }
-
-        cout << endl;
-    }*/
-
-    return false;
 }
