@@ -22,7 +22,7 @@ private:
 
     void startObjects(int totalObjects);
 
-    void startPlayers(int totalPlayers, int playerInventorySize, int playerBuffSize);
+    void startPlayers(int totalPlayers, int totalBarbarians, int totalThiefs, int playerInventorySize, int playerBuffSize);
 
     bool placePlayersonMap();
 
@@ -32,18 +32,7 @@ private:
 
     std::vector<Cell*> shortCellsByAttractiveness(std::vector<Cell*> cells);
 
-
-public:
-    GameManager(const GameManager&) = delete;
-    GameManager& operator=(const GameManager&) = delete;
-
-    static GameManager* getInstance();
-
-    bool start(int ammountPlayers, int ammountObjects, int playerInventorySize, int playerBuffSize, int mapWidth, int mapHeight);
-
     bool MovePlayerToCell(Cell* startCell, Cell* targetCell);
-
-    
 
     /*
      * Cleans and initialises the cells, then generates noise to them
@@ -53,11 +42,20 @@ public:
      * @return true by default, false in case of error (memory management or otherwise).
      */
 
-    bool update();
+    Player * update();
+
+
+public:
+    GameManager(const GameManager&) = delete;
+    GameManager& operator=(const GameManager&) = delete;
+
+    static GameManager* getInstance();
+
+    bool start();
 
     void UpdatePlayerPathVisibility(bool shouldShowPaths);
 
     void showMap();
-    void handleGame();
+    Player * handleGame();
 };
 
