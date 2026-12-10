@@ -11,6 +11,7 @@ private:
 	void MapMenu();
 	void SpawnMenu();
 	void PlayerMenu();
+	void InfoMenu();
 public:
 	bool StartMenu();
 	bool EndMenu(Player* winner);

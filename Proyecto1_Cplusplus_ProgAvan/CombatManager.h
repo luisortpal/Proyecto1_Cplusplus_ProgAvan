@@ -2,6 +2,7 @@
 #include <cstdlib>
 #include "Player.h"
 #include "Object.h"
+#include "ConfigVars.h"
 
 class CombatManager
 {

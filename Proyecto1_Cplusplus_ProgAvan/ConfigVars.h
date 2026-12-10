@@ -10,5 +10,6 @@ namespace ConfigVars {
 	extern int max_equipment_size;
 	extern int max_buff_size;
 	extern bool shouldShowPaths;
+	extern bool showCombatLogs;
 }
 

@@ -10,6 +10,7 @@ void MenuManager::ConfigMenu()
         cout << "1. Map Size" << endl;
         cout << "2. Spawn values" << endl;
         cout << "3. Player attributes" << endl;
+        cout << "4. Shown info" << endl;
         cout << "0. RETURN" << endl;
         cout << "Select the number of the values you wish to change: ";
         cin >> selected_num;
@@ -29,6 +30,10 @@ void MenuManager::ConfigMenu()
 
         case 3:
             PlayerMenu();
+            break;
+
+        case 4:
+            InfoMenu();
             break;
 
         default:
@@ -119,7 +124,6 @@ void MenuManager::PlayerMenu()
 {
     int max_equipment_size;
     int max_buff_size;
-    int shouldShowPaths;
 
     cout << "\t\tCHANGE PLAYER ATTRIBUTES" << endl;
     cout << "Insert max inventory size for all players (Currently: " << ConfigVars::max_equipment_size << "): ";
@@ -138,8 +142,18 @@ void MenuManager::PlayerMenu()
         cin >> max_buff_size;
     }
 
+    ConfigVars::max_equipment_size = max_equipment_size;
+    ConfigVars::max_buff_size = max_buff_size;
+    cout << endl;
+}
+
+void MenuManager::InfoMenu()
+{
+    int shouldShowPaths;
+    int showCombatLogs;
+
     cout << "Show path taken by players each turn ";
-    if (ConfigVars::shouldShowPaths) 
+    if (ConfigVars::shouldShowPaths)
         cout << "(Currently: 1 - TRUE): ";
     else
         cout << "(Currently: 0 - FALSE): ";
@@ -150,9 +164,20 @@ void MenuManager::PlayerMenu()
         cin >> shouldShowPaths;
     }
 
-    ConfigVars::max_equipment_size = max_equipment_size;
-    ConfigVars::max_buff_size = max_buff_size;
+    cout << "Show combat logs ";
+    if (ConfigVars::showCombatLogs)
+        cout << "(Currently: 1 - TRUE): ";
+    else
+        cout << "(Currently: 0 - FALSE): ";
+    cin >> showCombatLogs;
+
+    while (showCombatLogs != 1 && showCombatLogs != 0) {
+        cout << "ERROR: Value must be 1 (true) or 0 (false). Try again: ";
+        cin >> showCombatLogs;
+    }
+
     ConfigVars::shouldShowPaths = shouldShowPaths;
+    ConfigVars::showCombatLogs = showCombatLogs;
     cout << endl;
 }
 

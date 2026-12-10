@@ -10,4 +10,5 @@ namespace ConfigVars {
 	int max_equipment_size = 5;
 	int max_buff_size = 5;
 	bool shouldShowPaths = false;
+	bool showCombatLogs = false;
 }

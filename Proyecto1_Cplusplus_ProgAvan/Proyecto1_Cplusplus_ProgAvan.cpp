@@ -15,12 +15,13 @@ int main()
     Player* testp = new Player();
     
     GameManager* manager = manager->getInstance();
-    manager->UpdatePlayerPathVisibility(ConfigVars::shouldShowPaths);
-
+    
     while (menu.StartMenu()) {
+        manager->UpdatePlayerPathVisibility(ConfigVars::shouldShowPaths);
         manager->start(50, 150, 3, 3, 120, 28);
         manager->handleGame();
         menu.EndMenu(testp);
     }
+
     delete testp;
 }
