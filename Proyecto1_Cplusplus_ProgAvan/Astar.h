@@ -1,6 +1,11 @@
 #pragma once
 #include "Map.h"
 
+/** @defgroup Pathing The pathing logic
+ *  This class handles the pathing logic of the game
+ *  @{
+ */
+
 /**
  *  Defines the A* pathing logic for moving between Cell objects on a Map
  */
@@ -73,3 +78,5 @@ public:
 	 */
 	void setPaint(bool shouldPaint);
 };
+
+/** @} */
