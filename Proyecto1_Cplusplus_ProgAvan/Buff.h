@@ -1,9 +1,12 @@
 #pragma once
 #include "Stats.h"
 
+/**
+* Struct that represents temporary buffs
+*/
 struct Buff {
-	Stats modifier;
-	int active_turns_left = 0;
+	Stats modifier; /**< Stats to be added when the buff is applied */
+	int active_turns_left = 0; /**< Holds the ammount of turns left for the buff to be active */
 
 	Buff() = default;
 
