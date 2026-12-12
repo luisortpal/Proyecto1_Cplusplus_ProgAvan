@@ -4,6 +4,12 @@
 #include "ConfigVars.h"
 using namespace std;
 
+/** @defgroup Menu Manager
+ *  This group holds the menu manager
+ *  @{
+ */
+
+
 /**
 * Class that handles all the menus needed for the game
 */
@@ -49,3 +55,4 @@ public:
 	void EndMenu(Player* winner);
 };
 
+/** @} */

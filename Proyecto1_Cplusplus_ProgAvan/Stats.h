@@ -2,6 +2,11 @@
 #include <iostream>
 using namespace std;
 
+/** @defgroup Stats and Buffs
+ *  This group holds all the structs for stats and buffs
+ *  @{
+ */
+
 /**
 * Holds all the statistics that are applied to a player 
 */
@@ -139,3 +144,5 @@ struct Stats {
 	}
 
 };
+
+/** @} */

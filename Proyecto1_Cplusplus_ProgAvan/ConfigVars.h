@@ -1,5 +1,10 @@
 #pragma once
 
+/** @defgroup Configurure Variables
+ *  This group holds the ConfigVars namespace
+ *  @{
+ */
+
 /**
  * Holds all the configurable variables of the game.
  */
@@ -17,3 +22,4 @@ namespace ConfigVars {
 	extern bool showCombatLogs; /**< Holds whether the combat log should be printed */
 }
 
+/** @} */

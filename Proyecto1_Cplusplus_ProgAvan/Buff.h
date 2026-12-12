@@ -1,6 +1,11 @@
 #pragma once
 #include "Stats.h"
 
+/** @defgroup Stats and Buffs
+ *  This group holds all the structs for stats and buffs
+ *  @{
+ */
+
 /**
 * Struct that represents temporary buffs
 */
@@ -13,3 +18,5 @@ struct Buff {
 	Buff(const Stats& modifier, int active_turns_left) : modifier(modifier), active_turns_left(active_turns_left) {}
 	Buff(const Buff& other_buff) : modifier(other_buff.modifier), active_turns_left(other_buff.active_turns_left) {}
 };
+
+/** @} */

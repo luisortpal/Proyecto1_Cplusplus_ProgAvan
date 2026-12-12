@@ -4,6 +4,11 @@
 #include "Player.h"
 #include "ConfigVars.h"
 
+/** @defgroup Player classes
+ *  This group holds all the player classes
+ *  @{
+ */
+
 /**
  *  Defines the specific functions of the player class thief
  */
@@ -23,3 +28,4 @@ public:
 	bool useSkill(Player* target = nullptr) override;
 };
 
+/** @} */

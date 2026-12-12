@@ -5,6 +5,11 @@
 
 class Player;
 
+/** @defgroup Object classes
+ *  This group holds all the types of objects
+ *  @{
+ */
+
 /**
 * Class that represents all the objects that gives the player a buff as long as they are holding them
 */
@@ -33,3 +38,5 @@ public:
 	 */
 	void setPassiveBuffs(const Stats& new_buff);
 };
+
+/** @} */

@@ -6,6 +6,11 @@ using namespace std;
 
 class Player;
 
+/** @defgroup Object classes
+ *  This group holds all the types of objects
+ *  @{
+ */
+
 /**
 * Abstract class that contains the common functions and attributes from all the Objects
 */
@@ -55,3 +60,4 @@ public:
 	Player* getOwner();
 };
 
+/** @} */

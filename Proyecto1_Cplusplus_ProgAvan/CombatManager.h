@@ -4,6 +4,11 @@
 #include "Object.h"
 #include "ConfigVars.h"
 
+/** @defgroup Combat Manager
+ *  This group holds the combat manager
+ *  @{
+ */
+
 /**
 * Class that handles all the combat logic of the game and the combat logs
 */
@@ -72,3 +77,4 @@ public:
 	void RunCombat(Player* attacker, Player* defender);
 };
 
+/** @} */

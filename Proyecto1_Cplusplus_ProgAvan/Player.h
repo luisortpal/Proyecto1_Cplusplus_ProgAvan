@@ -11,6 +11,11 @@ using namespace std;
 
 class Object;
 
+/** @defgroup Player classes
+ *  This group holds all the player classes
+ *  @{
+ */
+
 /**
  *  Defines the specific functions of the player class 
  */
@@ -211,3 +216,4 @@ public:
 	virtual bool useSkill(Player* target = nullptr);
 };
 
+/** @} */

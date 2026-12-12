@@ -5,6 +5,11 @@
 
 class Player;
 
+/** @defgroup Object classes
+ *  This group holds all the types of objects
+ *  @{
+ */
+
 /**
 * Class that represents all the objects that the player need to consume to obtain a temporary buff
 */
@@ -33,3 +38,5 @@ public:
 	 */
 	void setBuff(const Buff& new_buff);
 };
+
+/** @} */
