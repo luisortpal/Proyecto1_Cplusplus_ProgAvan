@@ -4,7 +4,7 @@
 #include "Player.h"
 #include "ConfigVars.h"
 
-/** @defgroup Player classes
+/** @defgroup PlayerClasses Player classes
  *  This group holds all the player classes
  *  @{
  */

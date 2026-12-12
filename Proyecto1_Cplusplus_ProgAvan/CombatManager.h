@@ -4,7 +4,7 @@
 #include "Object.h"
 #include "ConfigVars.h"
 
-/** @defgroup Combat Manager
+/** @defgroup CombatManager Combat Manager
  *  This group holds the combat manager
  *  @{
  */
@@ -33,7 +33,7 @@ private:
 
 	/**
 	 * Calculates whether the player was successful running away.
-	 * @param player Ideally the chance of running away is influenced by player speed but is not currently implemented. 
+	 * @param player TODO: Ideally the chance of running away is influenced by player speed but is not currently implemented. 
 	 * @return Whether the attempt was successful
 	 */
 	bool RunAway(Player* player);

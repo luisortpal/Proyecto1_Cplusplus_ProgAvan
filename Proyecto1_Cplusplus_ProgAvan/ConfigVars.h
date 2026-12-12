@@ -1,6 +1,6 @@
 #pragma once
 
-/** @defgroup Configurure Variables
+/** @defgroup ConfigVars Configurable Variables
  *  This group holds the ConfigVars namespace
  *  @{
  */

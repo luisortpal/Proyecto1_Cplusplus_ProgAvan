@@ -4,7 +4,7 @@
 #include "ConfigVars.h"
 using namespace std;
 
-/** @defgroup Menu Manager
+/** @defgroup MenuManager Menu Manager
  *  This group holds the menu manager
  *  @{
  */

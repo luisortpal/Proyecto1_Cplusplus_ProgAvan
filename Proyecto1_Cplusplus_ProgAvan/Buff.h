@@ -1,7 +1,7 @@
 #pragma once
 #include "Stats.h"
 
-/** @defgroup Stats and Buffs
+/** @defgroup StatsAndBuffs Statistics and Buffs
  *  This group holds all the structs for stats and buffs
  *  @{
  */

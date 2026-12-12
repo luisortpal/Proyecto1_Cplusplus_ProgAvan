@@ -6,7 +6,7 @@ using namespace std;
 
 class Player;
 
-/** @defgroup Object classes
+/** @defgroup ObjectClasses Object classes
  *  This group holds all the types of objects
  *  @{
  */

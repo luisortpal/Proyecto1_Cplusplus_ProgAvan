@@ -11,7 +11,7 @@ using namespace std;
 
 class Object;
 
-/** @defgroup Player classes
+/** @defgroup PlayerClasses Player classes
  *  This group holds all the player classes
  *  @{
  */
