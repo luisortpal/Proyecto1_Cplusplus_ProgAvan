@@ -4,6 +4,11 @@
 class Object;
 class Player;
 
+/** @defgroup Mapping The Map group
+ *  This group handles the map generation and objects
+ *  @{
+ */
+
 /**
  *  Defines the cells to be used on the Map
  */
@@ -133,3 +138,4 @@ public:
 
 };
 
+/** @} */

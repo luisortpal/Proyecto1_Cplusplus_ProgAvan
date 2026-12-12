@@ -1,6 +1,11 @@
 #pragma once
 #include "Cell.h"
 
+/** @defgroup Mapping The Map group
+ *  This group handles the map generation and objects
+ *  @{
+ */
+
 /**
  *  Defines the Map to be used by MapManager and Astar
  */
@@ -96,3 +101,4 @@ public:
 
 };
 
+/** @} */

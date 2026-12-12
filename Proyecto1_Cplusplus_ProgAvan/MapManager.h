@@ -6,6 +6,11 @@
 class Object;
 class Player;
 
+/** @defgroup Mapping The Map group
+ *  This group handles the map generation and objects
+ *  @{
+ */
+
 /**
  *  Defines the Managed for the main Map of the game
  */
@@ -171,3 +176,4 @@ public:
     int placeOnRandomCell(Object * object, Player * player);
 };
 
+/** @} */

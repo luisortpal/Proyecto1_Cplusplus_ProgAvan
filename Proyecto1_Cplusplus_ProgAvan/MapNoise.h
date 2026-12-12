@@ -2,6 +2,11 @@
 #include <random>
 #include "FastNoiseLite.h"
 
+/** @defgroup Mapping The Map group
+ *  This group handles the map generation and objects
+ *  @{
+ */
+
 /**
  *  Defines the perlin noise object to generate maps with
  */
@@ -49,3 +54,4 @@ public:
     float generateNoise(int x, int y);
 };
 
+/** @} */

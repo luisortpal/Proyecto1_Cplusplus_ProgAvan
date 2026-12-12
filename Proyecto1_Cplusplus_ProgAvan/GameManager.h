@@ -5,6 +5,11 @@
 #include "Object.h"
 #include "CombatManager.h"
 
+/** @defgroup GameManager Main handler of the game
+ *  This class handles the game loop
+ *  @{
+ */
+
 /**
  *  Defines the game manager to handle the start and update ticks of the game
  */
@@ -164,3 +169,4 @@ public:
     Player * handleGame();
 };
 
+/** @} */
