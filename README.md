@@ -1,6 +1,7 @@
 # Proyecto1_C-_ProgAvan
 
 Este proyecto es un simulador de battle royale basado en C++
+Hecho por Luis Ortega Palacios y Óscar Baltasar Jiménez Casas
 
 ## Como funciona
 
