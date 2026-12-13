@@ -17,3 +17,19 @@ Usando Doxygen, se ejecuta el siguiente comando en la carpeta root del repositor
 doxygen .\Proyecto1_Cplusplus_doxyfile
 ```
 Tras el cual se nos generarán las carpetas html y latex, y podemos acceder a html/index.html para ver lo generado
+
+## Estructura del código
+
+La funcion main se encuentra en el fichero Proyecto1_Cplusplus_ProgAvan.cpp, la cual llama a nuestros objectos MenuManager y GameManager
+
+MenuManager maneja la configuración, el inicio de juego y la salida del programa, mientras que GameManager maneja lo que es el inicio de los objetos, personajes y mapa de juego. ConfigVars define el namespace que comparten las variables de configuración de MenuManager con el resto del juego (especificamente con GameManager)
+
+GameManager se encarga de manejar tambien la logica de jugadores en cada turno, buscando los puntos de interes alrededor suya y usando la clase Astar para ir a por los más interesantes.
+
+Las clases Barbarian y Thief heredan de Player, mientras que las clases EquippableObject y ConsumableObject heredan de Object. Estas clases, junto a los structs Buff y Stats definen los objetos y jugadores del juego, sus stats (vida, stats actuales, buffos...) y sus métodos.
+
+CombatManager se encarga de manejar el combate entre dos jugadores, dando diferentes comportamientos dependiendo de la situación de cada jugador.
+
+Las clases Cell y Map definen la base del manejado de mapa, mientras que la clase MapManager se especifica en el manejado de un mapa global de juego y de llamar a la generacion de terreno de MapNoise. Todas tienen sus métodos update para actualizar en cada turno de juego.
+
+Y Astar se encarga del manejado de movimiento de los jugadores en el mapa. Se espera que se llame con submaps calculados por MapManager para reducir costes de calculos de pathing
